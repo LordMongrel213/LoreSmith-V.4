@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Infernal Conduit — Character Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="infernal-conduit.css"/>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- HEADER -->
+  <div class="sheet-header">
+    <div class="sheet-title">Infernal Conduit</div>
+    <div class="sheet-subtitle">Voice of Judgment · Blade of Promise</div>
+  </div>
+
+  <!-- MAIN TOP GRID -->
+  <div class="main-grid">
+
+    <!-- LEFT: Identity + Ability Scores -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <!-- Identity -->
+      <div class="panel">
+        <div class="panel-title">Identity</div>
+        <div class="field-row"><span class="field-label">Name</span><input class="field-input" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">Titles</span><input class="field-input" type="text" placeholder="—"/></div>
+        <hr class="sep"/>
+        <div class="field-row"><span class="field-label">Race</span><input class="field-input" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">Class</span><input class="field-input" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">BG</span><input class="field-input" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">Align</span><input class="field-input" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">XP</span><input class="field-input" type="text" placeholder="0"/></div>
+      </div>
+
+      <!-- Ability Scores -->
+      <div class="panel">
+        <div class="panel-title">Ability Scores</div>
+        <div class="ability-grid" id="abilities">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE: Combat + Skills -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <!-- Combat -->
+      <div class="panel">
+        <div class="panel-title">Combat</div>
+        <div class="combat-top">
+          <div class="stat-box">
+            <div class="stat-box-label">Armor Class</div>
+            <input class="stat-box-input" id="ac" type="number" placeholder="—" min="0"/>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">Initiative</div>
+            <div class="stat-box-input" id="init-display" style="line-height:1.4;padding-top:2px;">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">Speed</div>
+            <input class="stat-box-input" id="speed" type="number" placeholder="30" min="0"/>
+          </div>
+        </div>
+        <!-- HP -->
+        <div class="hp-section">
+          <div class="hp-label">⬥ Hit Points ⬥</div>
+          <div class="hp-row">
+            <div class="hp-box">
+              <div class="hp-sublabel">Current</div>
+              <input class="hp-input" id="hp-cur" type="number" placeholder="—" min="0"/>
+            </div>
+            <div class="hp-box">
+              <div class="hp-sublabel">Maximum</div>
+              <input class="hp-input" id="hp-max" type="number" placeholder="—" min="0"/>
+            </div>
+          </div>
+        </div>
+        <!-- Proficiency + Inspiration -->
+        <div class="prof-insp-row">
+          <div class="prof-display">
+            <div class="stat-box-label">Proficiency Bonus</div>
+            <div class="prof-val" id="prof-display">+2</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-label">Inspiration</div>
+            <input class="stat-box-input" id="inspiration" type="number" placeholder="0" min="0"/>
+          </div>
+        </div>
+        <!-- Weapons -->
+        <hr class="sep"/>
+        <div class="weapon-label">⚔ Weapons</div>
+        <div id="weapon-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;"></div>
+        <!-- Add weapon form -->
+        <div id="weapon-form" style="display:none;background:var(--surface2);border:1px solid var(--border-gold);padding:8px;margin-bottom:6px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+            <div>
+              <div class="stat-box-label" style="margin-bottom:3px;">Name</div>
+              <input id="w-name" class="field-input" type="text" placeholder="e.g. Glaive" style="width:100%;"/>
+            </div>
+            <div>
+              <div class="stat-box-label" style="margin-bottom:3px;">Ability</div>
+              <select id="w-ability" style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Crimson Text',serif;font-size:13px;padding:2px 4px;outline:none;">
+                <option value="str">STR</option>
+                <option value="dex">DEX</option>
+                <option value="cha">CHA</option>
+                <option value="int">INT</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
+            <div>
+              <div class="stat-box-label" style="margin-bottom:3px;">Dice</div>
+              <input id="w-dice" class="field-input" type="text" placeholder="1d10" style="width:100%;"/>
+            </div>
+            <div>
+              <div class="stat-box-label" style="margin-bottom:3px;">Bonus Dmg</div>
+              <input id="w-bonus" class="field-input" type="number" placeholder="0" style="width:100%;"/>
+            </div>
+            <div>
+              <div class="stat-box-label" style="margin-bottom:3px;">Type</div>
+              <input id="w-type" class="field-input" type="text" placeholder="Slashing" style="width:100%;"/>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;justify-content:flex-end;">
+            <button onclick="cancelWeapon()" style="background:transparent;border:1px solid var(--border);color:var(--text-dim);font-family:'Cinzel',serif;font-size:10px;padding:4px 12px;cursor:pointer;letter-spacing:0.08em;">Cancel</button>
+            <button onclick="saveWeapon()" style="background:var(--red);border:1px solid var(--red-bright);color:var(--parchment-light);font-family:'Cinzel',serif;font-size:10px;padding:4px 12px;cursor:pointer;letter-spacing:0.08em;">Add Weapon</button>
+          </div>
+        </div>
+        <button onclick="showWeaponForm()" id="add-weapon-btn" style="width:100%;background:transparent;border:1px dashed var(--border-gold);color:var(--text-dim);font-family:'Cinzel',serif;font-size:10px;padding:6px;cursor:pointer;letter-spacing:0.1em;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border-gold)';this.style.color='var(--text-dim)'">+ Add Weapon</button>
+      </div>
+
+      <!-- Skills -->
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">Skills</div>
+        <div class="skills-list" id="skills-list">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Talismans -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">Infernal Talismans</div>
+        <div style="font-size:9px;color:var(--text-dim);text-align:center;letter-spacing:0.15em;margin-bottom:8px;font-style:italic;">Wield Power. Channel Consequence.</div>
+        <div class="talisman-grid" id="talismans">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end main-grid -->
+
+  <!-- MID ROW: Class Features / Role / Presence / Oath -->
+  <div class="mid-grid">
+    <!-- Class Features -->
+    <div class="panel">
+      <div class="panel-title">Class Features</div>
+      <div class="feature-list">
+        <div class="feature-class">Illrigger (Hellspeaker)</div>
+        <div class="feature-item">Infernal Strength</div>
+        <div class="feature-item">Dark Speech</div>
+        <div class="feature-item">Seals</div>
+        <div class="feature-item">Hellspeaker Features</div>
+        <div class="feature-class">Bard (Eloquence)</div>
+        <div class="feature-item">Bardic Inspiration</div>
+        <div class="feature-item">Jack of All Trades</div>
+        <div class="feature-item">Silver Tongued</div>
+        <div class="feature-item">Unfailing Inspiration</div>
+      </div>
+    </div>
+
+    <!-- Character Portrait -->
+    <div class="panel" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;cursor:pointer;" onclick="document.getElementById('portrait-upload').click()" id="portrait-panel">
+      <input type="file" id="portrait-upload" accept="image/*" style="display:none;" onchange="loadPortrait(event)"/>
+      <img id="portrait-img" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;position:absolute;inset:0;"/>
+      <div id="portrait-placeholder" style="text-align:center;pointer-events:none;">
+        <div style="font-size:32px;margin-bottom:8px;opacity:0.3;">⚔</div>
+        <div style="font-family:'Cinzel',serif;font-size:10px;color:var(--text-dim);letter-spacing:0.15em;">Click to add<br/>character portrait</div>
+      </div>
+      <div id="portrait-remove" style="display:none;position:absolute;top:6px;right:6px;background:var(--red);color:var(--text);font-size:11px;padding:2px 7px;cursor:pointer;font-family:'Cinzel',serif;letter-spacing:0.05em;z-index:2;" onclick="removePortrait(event)">✕</div>
+    </div>
+
+    <!-- Oath -->
+    <div class="panel">
+      <div class="panel-title">Oath of the Conduit</div>
+      <div class="oath-text">
+        <p>I speak, and wills unravel.</p>
+        <p>I command, and souls obey.</p>
+        <p>I do not ask for power—</p>
+        <p>I was chosen to wield it.</p>
+      </div>
+      <hr class="sep"/>
+      <div class="panel-title" style="margin-top:4px;">Saving Throws</div>
+      <div id="saving-throws" style="display:flex;flex-direction:column;gap:4px;margin-top:4px;">
+        <!-- rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLEPLAY PROFILE -->
+  <div class="mid-grid" style="margin-top:12px;">
+    <div class="panel" style="grid-column:1/-1;">
+      <div class="panel-title">Roleplay Profile</div>
+      <div class="rp-grid">
+        <div>
+          <div class="rp-col-title">Ideals</div>
+          <textarea class="notes-area" placeholder="What you live by…" style="min-height:60px;"></textarea>
+        </div>
+        <div>
+          <div class="rp-col-title">Bonds</div>
+          <textarea class="notes-area" placeholder="What binds you…" style="min-height:60px;"></textarea>
+        </div>
+        <div>
+          <div class="rp-col-title">Flaws</div>
+          <textarea class="notes-area" placeholder="What corrupts you…" style="min-height:60px;"></textarea>
+        </div>
+        <div>
+          <div class="rp-col-title">Fears</div>
+          <textarea class="notes-area" placeholder="What unmakes you…" style="min-height:60px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM SECTION -->
+  <div class="bottom-grid">
+    <!-- Spellcasting -->
+    <div class="panel" style="grid-column:1/3;">
+      <div class="panel-title">Spellcasting Reference — Spell Slots</div>
+      <table class="spell-table" id="spell-table">
+        <thead>
+          <tr>
+            <th>Lvl</th>
+            <th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th>
+            <th>6th</th><th>7th</th><th>8th</th><th>9th</th>
+          </tr>
+        </thead>
+        <tbody id="spell-body"><!-- rendered by JS --></tbody>
+      </table>
+    </div>
+
+    <!-- Death Saves + Conditions + Inspiration -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <!-- Death Saves -->
+      <div class="panel">
+        <div class="panel-title">Death Saves</div>
+        <div class="saves-row" id="death-saves"><!-- rendered by JS --></div>
+      </div>
+      <!-- Concentration -->
+      <div class="panel">
+        <div class="panel-title">Concentration</div>
+        <div class="conc-track" id="conc-track">
+          <span class="skull-pip" onclick="toggleConc(0)">💀</span>
+          <span class="skull-pip" onclick="toggleConc(1)">💀</span>
+          <span class="skull-pip" onclick="toggleConc(2)">💀</span>
+          <span class="skull-pip" onclick="toggleConc(3)">💀</span>
+          <span class="skull-pip" onclick="toggleConc(4)">💀</span>
+        </div>
+      </div>
+      <!-- Conditions -->
+      <div class="panel" style="flex:1;">
+        <div class="panel-title">Conditions</div>
+        <div class="conditions-grid" id="conditions"><!-- rendered by JS --></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="bottom-grid2" style="margin-top:12px;">
+    <div class="panel">
+      <div class="panel-title">Other Spells &amp; Features</div>
+      <textarea class="notes-area" placeholder="Spell names, descriptions, special features…" style="min-height:120px;width:100%;"></textarea>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Extended Notes</div>
+      <textarea class="notes-area" placeholder="Lore, plans, party notes, session notes…" style="min-height:120px;width:100%;"></textarea>
+    </div>
+  </div>
+
+  <div class="bottom-quote">
+    "I do not beg. I Declare. I do not ask. I Command. I do not Serve. I Conduit Consequence."
+  </div>
+</div>
+
+<script src="infernal-conduit.js"></script>
+</body>
+</html>

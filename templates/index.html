@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weaver — The Oracle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="weaver.css"/>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-rune">🜲</span>
+    <div>
+      <div class="logo-title">Weaver</div>
+      <div class="logo-sub">Daemon Of Fate</div>
+    </div>
+  </div>
+  <div class="controls">
+    <span class="tone-indicator">Tone:</span>
+    <button class="tone-btn active" id="btn-casual" onclick="setTone('casual')">Casual</button>
+    <button class="tone-btn" id="btn-mystic" onclick="setTone('mystic')">Mystic</button>
+    <button class="clear-btn" onclick="clearHistory()">Clear</button>
+  </div>
+  <div class="controls">
+    <span class="mode">Fate:</span>
+    <button class="tone-btn active" id="btn-GM" onclick="setTone('casual')">Dungeon Master</button>
+    <button class="tone-btn" id="btn-Character" onclick="setTone('mystic')">Character</button>
+  </div>
+</header>
+
+<main id="chat-main">
+  <div class="messages" id="messages">
+    <div class="empty-state" id="empty-state">
+      <span class="empty-rune">🧙</span>
+      <div class="empty-title">The Loom Awaits</div>
+      <div class="empty-sub">Ask about your world, your campaign,<br/>your characters, your myths.</div>
+      <div class="suggestion-chips">
+        <button class="chip" onclick="sendChip(this)">Help me name a mysterious guild</button>
+        <button class="chip" onclick="sendChip(this)">What secrets might a cursed village hold?</button>
+        <button class="chip" onclick="sendChip(this)">Describe a haunted forest encounter</button>
+        <button class="chip" onclick="sendChip(this)">Create a morally grey antagonist</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="input-wrap">
+    <textarea
+      id="prompt-input"
+      placeholder="Ask Weaver anything about your world…"
+      rows="1"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="send-btn" id="send-btn" onclick="sendMessage()">Send →</button>
+  </div>
+</footer>
+
+<!-- Notion modal -->
+<div class="modal-overlay" id="notion-modal" style="display:none">
+  <div class="modal">
+    <h3>📜 Save to Notion</h3>
+    <input type="text" id="notion-title" placeholder="Enter a title for this lore…" />
+    <div class="modal-btns">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="save-confirm" onclick="confirmNotionSave()">Save to Notion</button>
+    </div>
+  </div>
+</div>
+
+<script src="weaver.js"></script>
+</body>
+</html>
