@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Weaver — The Oracle</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="weaver.css"/>
+  <link rel="stylesheet" href="{{url_for('static', filename='css/weaver.css') }}"/>
 </head>
 <body>
 
@@ -26,7 +26,7 @@
   <div class="controls">
     <span class="mode">Fate:</span>
     <button class="tone-btn active" id="btn-GM" onclick="setTone('casual')">Dungeon Master</button>
-    <button class="tone-btn" id="btn-Character" onclick="setTone('mystic')">Character</button>
+     <button class="tone-btn" id="btn-Character" onclick="setTone('mystic'); window.location.href='{{ url_for("character") }}';">Character</button>
   </div>
 </header>
 
@@ -71,6 +71,6 @@
   </div>
 </div>
 
-<script src="weaver.js"></script>
+<script src="{{ url_for('static', filename='js/weaver.js') }}"></script>
 </body>
 </html>

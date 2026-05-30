@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Infernal Conduit — Character Sheet</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="infernal-conduit.css"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/infernal-conduit.css') }}">
 </head>
 <body>
+<div style="padding:12px 18px;">
+  <a href="{{ url_for('index') }}" style="text-decoration:none;color:var(--text-dim);font-family:'Cinzel',serif;letter-spacing:0.06em;">← Home</a>
+</div>
 <div class="sheet">
 
   <!-- HEADER -->
@@ -284,6 +287,6 @@
   </div>
 </div>
 
-<script src="infernal-conduit.js"></script>
+<script src="{{ url_for('static', filename='js/infernal-conduit.js') }}"></script>
 </body>
 </html>

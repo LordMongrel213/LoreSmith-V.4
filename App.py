@@ -90,6 +90,12 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/character")
+def character():
+    # Render the character sheet
+    return render_template("character.html")
+
+
 @app.route("/ask", methods=["POST"])
 def ask():
     data = request.get_json()
