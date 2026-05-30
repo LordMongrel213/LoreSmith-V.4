@@ -8,7 +8,8 @@ from notion_client import Client
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = os.urandom(24)
+# Secure the session with a fallback string if the random byte generation isn't configured
+app.secret_key = os.getenv("FLASK_SECRET_KEY", os.urandom(24))
 
 api_key = os.getenv("OPENROUTER_API_KEY")
 notion_token = os.getenv("NOTION_TOKEN")
@@ -34,15 +35,16 @@ def format_system_prompt(tone):
 
 def save_to_lore(prompt, response):
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with open(LORE_FILE, "a") as f:
+    with open(LORE_FILE, "a", encoding="utf-8") as f:
         f.write(f"\n[{timestamp}]\n[User]: {prompt}\n[Weaver]: {response}\n")
 
 
 def ask_weaver(prompt, tone, history):
     headers = {
         "Authorization": f"Bearer {api_key}",
-        "HTTP-Referer": "http://localhost",
-        "X-Title": "Weaver"
+        "HTTP-Referer": "http://localhost",  # OpenRouter requires this for ranking analytics
+        "X-Title": "Weaver",
+        "Content-Type": "application/json"
     }
 
     messages = [{"role": "system", "content": format_system_prompt(tone)}]
@@ -50,8 +52,9 @@ def ask_weaver(prompt, tone, history):
         messages.append({"role": msg["role"], "content": msg["content"]})
     messages.append({"role": "user", "content": prompt})
 
+    # Updated to the Kimi K2.6 Free Endpoint and fixed the dict syntax
     data = {
-        "model": "tngtech/deepseek-r1t2-chimera:free",
+        "model": "moonshotai/kimi-k2.6:free",
         "messages": messages
     }
 
@@ -62,6 +65,7 @@ def ask_weaver(prompt, tone, history):
         timeout=30
     )
     res.raise_for_status()
+    
     reply = res.json()["choices"][0]["message"]["content"].strip()
     save_to_lore(prompt, reply)
     return reply
@@ -92,7 +96,6 @@ def index():
 
 @app.route("/character")
 def character():
-    # Render the character sheet
     return render_template("character.html")
 
 
@@ -113,7 +116,7 @@ def ask():
 
     history.append({"role": "user", "content": prompt})
     history.append({"role": "assistant", "content": reply})
-    session["history"] = history[-20:]  # keep last 10 exchanges
+    session["history"] = history[-20:]  # Keep last 10 full exchanges
 
     return jsonify({"reply": reply, "tone": tone})
 
