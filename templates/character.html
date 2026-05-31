@@ -9,7 +9,7 @@
 </head>
 <body>
 <div style="padding:12px 18px;">
-  <a href="{{ url_for('index') }}" style="text-decoration:none;color:var(--text-dim);font-family:'Cinzel',serif;letter-spacing:0.06em;">← Home</a>
+  <a href="{{ url_for('index') }}" style="text-decoration:none;color:var(--text-dim);font-family:'Cinzel',serif;letter-spacing:0.06em;">← Home</a><button id="saveCharacter" onclick="saveCharacter()" style="text-decoration:none;color:var(--text-dim);font-family:'Cinzel',serif;letter-spacing:0.06em;">Save Character</button><input id="loadCharacter" type="file" accept=".json" onchange="loadCharacter(event)" style="display:none;"/><button onclick="document.getElementById('loadCharacter').click()" style="text-decoration:none;color:var(--text-dim);font-family:'Cinzel',serif;letter-spacing:0.06em;">Load Character</button>
 </div>
 <div class="sheet">
 
@@ -27,14 +27,14 @@
       <!-- Identity -->
       <div class="panel">
         <div class="panel-title">Identity</div>
-        <div class="field-row"><span class="field-label">Name</span><input class="field-input" type="text" placeholder="—"/></div>
-        <div class="field-row"><span class="field-label">Titles</span><input class="field-input" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">Name</span><input class="field-input" id="char-name" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">Titles</span><input class="field-input" id="char-titles" type="text" placeholder="—"/></div>
         <hr class="sep"/>
-        <div class="field-row"><span class="field-label">Race</span><input class="field-input" type="text" placeholder="—"/></div>
-        <div class="field-row"><span class="field-label">Class</span><input class="field-input" type="text" placeholder="—"/></div>
-        <div class="field-row"><span class="field-label">BG</span><input class="field-input" type="text" placeholder="—"/></div>
-        <div class="field-row"><span class="field-label">Align</span><input class="field-input" type="text" placeholder="—"/></div>
-        <div class="field-row"><span class="field-label">XP</span><input class="field-input" type="text" placeholder="0"/></div>
+        <div class="field-row"><span class="field-label">Race</span><input class="field-input" id="char-race" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">Class</span><input class="field-input" id="char-class" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">BG</span><input class="field-input" id="char-bg" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">Align</span><input class="field-input" id="char-align" type="text" placeholder="—"/></div>
+        <div class="field-row"><span class="field-label">XP</span><input class="field-input" id="char-xp" type="text" placeholder="0"/></div>
       </div>
 
       <!-- Ability Scores -->

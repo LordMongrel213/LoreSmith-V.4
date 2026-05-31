@@ -380,6 +380,81 @@ function removePortrait(e) {
   document.getElementById('portrait-remove').style.display = 'none';
   document.getElementById('portrait-upload').value = '';
 }
+//===== Save/Load =====
+function saveCharacter() {
+  const data = {
+    //Missing the name and other identity fields
+    name: document.getElementById('char-name').value,
+    titles: document.getElementById('char-titles').value,
+    race: document.getElementById('char-race').value,
+    class: document.getElementById('char-class').value,
+    bg: document.getElementById('char-bg').value,
+    align: document.getElementById('char-align').value,
+    xp: document.getElementById('char-xp').value,
+
+    scores,
+    saveProficiency,
+    skillProf,
+    talismanActive,
+    conditionState,
+    slotUsed,
+    deathSaves,
+    concState,
+    weapons,
+  };
+  const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'infernal-conduit-character.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function loadCharacter(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      //adding the identity fields here, but they aren't currently rendered anywhere
+      document.getElementById('char-name').value = '';
+      document.getElementById('char-titles').value = '';
+      document.getElementById('char-race').value = '';
+      document.getElementById('char-class').value = '';
+      document.getElementById('char-bg').value = '';
+      document.getElementById('char-align').value = '';
+      document.getElementById('char-xp').value = '';
+      const data = JSON.parse(ev.target.result);
+      Object.assign(scores, data.scores);
+      Object.assign(saveProficiency, data.saveProficiency);
+      Object.assign(skillProf, data.skillProf);
+      Object.assign(talismanActive, data.talismanActive);
+      Object.assign(conditionState, data.conditionState);
+      Object.assign(slotUsed, data.slotUsed);
+      Object.assign(deathSaves, data.deathSaves);
+      Object.assign(concState, data.concState);
+      weapons.splice(0, weapons.length, ...data.weapons);
+      document.getElementById('char-name').value = data.name || '';
+      document.getElementById('char-titles').value = data.titles || '';
+      document.getElementById('char-race').value = data.race || '';
+      document.getElementById('char-class').value = data.class || '';
+      document.getElementById('char-bg').value = data.bg || '';
+      document.getElementById('char-align').value = data.align || '';
+      document.getElementById('char-xp').value = data.xp || '';
+      renderAbilities();
+      recalcAll();
+      renderTalismans();
+      renderConditions();
+      renderSpellTable();
+      renderDeathSaves();
+      renderWeapons();
+    } catch (err) {
+      alert('Failed to load character: ' + err.message);
+    }
+  };
+  reader.readAsText(file);
+} 
 
 // ===== INIT =====
 renderAbilities();
@@ -390,3 +465,5 @@ renderDeathSaves();
 renderConditions();
 renderWeapons();
 recalcAll();
+loadCharacter({ target: { files: [] } });
+

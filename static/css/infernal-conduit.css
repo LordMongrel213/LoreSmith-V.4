@@ -34,6 +34,13 @@ h1, h2, h3, .section-title {
   letter-spacing: 0.08em;
 }
 
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
 /* === Layout === */
 .sheet {
   max-width: 960px;
